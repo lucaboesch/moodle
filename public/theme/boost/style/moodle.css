@@ -44823,6 +44823,10 @@ table .sticky-column {
   margin-top: 0 !important; /* stylelint-disable-line declaration-no-important */
 }
 
+#page-admin-roles-override #overriderolestable .text-overriderolestablewarning {
+  background-color: #e9ddcc !important; /* stylelint-disable-line declaration-no-important */
+}
+
 /**
  * Inline code in table cells.
  *
