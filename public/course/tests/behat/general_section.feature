@@ -34,3 +34,10 @@ Feature: General section does not show in navigation when empty
     When I move "Test forum name" activity to section "3"
     And I am on "Course 1" course homepage
     Then I should not see "General" in the "Navigation" "block"
+
+  @javascript
+  Scenario: General section is shown as the breadcrumb end on its own section page when it is empty
+    When I move "Test forum name" activity to section "3"
+    And I am on the "Course 1 > General" "course > section" page
+    Then "General" "text" should exist in the ".breadcrumb" "css_element"
+    And "New section" "text" should not exist in the ".breadcrumb" "css_element"
