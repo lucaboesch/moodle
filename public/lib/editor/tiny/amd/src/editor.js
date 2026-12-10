@@ -57,6 +57,85 @@ let defaultOptions = {};
 const getColourMode = () => document.documentElement.getAttribute('data-bs-theme') ?? 'light';
 
 /**
+ * Swap the TinyMCE skin stylesheets in a document between the light (oxide) and dark (oxide-dark) variants.
+ *
+ * TinyMCE cannot change a skin on a live editor, but the oxide and oxide-dark skins share the same class
+ * names, so rewriting the href of the skin <link> elements is enough to re-skin an open editor. The trailing
+ * slash in the matched path keeps "oxide" from also matching "oxide-dark".
+ *
+ * @param {Document} doc The document whose skin stylesheets should be swapped (the page, or a content iframe).
+ * @param {String} colourMode The colour mode to switch to.
+ */
+const swapSkinStylesheets = (doc, colourMode) => {
+    const [from, to] = colourMode === 'dark'
+        ? ['skins/ui/oxide/', 'skins/ui/oxide-dark/']
+        : ['skins/ui/oxide-dark/', 'skins/ui/oxide/'];
+
+    doc.querySelectorAll(`link[rel="stylesheet"][href*="${from}"]`).forEach((link) => {
+        link.href = link.href.replace(from, to);
+    });
+};
+
+/**
+ * Make every open editor follow a change of the page colour mode.
+ *
+ * The skin is chosen once, when the editor is initialised, and TinyMCE cannot swap a skin on a live instance.
+ * Instead the skin stylesheets are swapped directly (see swapSkinStylesheets) and the colour mode attribute
+ * that the theme keys off is updated on the editor container, the sink (where menus are rendered) and the
+ * content iframe. Toolbar, dropdown menus and content area then follow the page in both directions, so an
+ * editor which is already open no longer keeps the mode it started with until the page is reloaded.
+ *
+ * @param {String} colourMode The colour mode the page has switched to.
+ */
+const applyColourModeToOpenEditors = (colourMode) => {
+    // The UI skin is a stylesheet in the page head, shared by every editor on the page.
+    swapSkinStylesheets(document, colourMode);
+
+    getAllInstances().forEach((editor) => {
+        if (editor.removed) {
+            return;
+        }
+
+        const container = editor.getContainer();
+        if (container) {
+            container.setAttribute('data-bs-theme', colourMode);
+        }
+
+        // The content lives in its own iframe document, which has its own copy of the skin's content
+        // stylesheet and its own root element carrying the colour mode attribute.
+        const contentDocument = editor.getDoc();
+        if (contentDocument) {
+            swapSkinStylesheets(contentDocument, colourMode);
+            contentDocument.documentElement.setAttribute('data-bs-theme', colourMode);
+        }
+    });
+
+    // The sink is where TinyMCE renders menus; it is appended to the body rather than to any one editor.
+    document.querySelectorAll('.tox-silver-sink').forEach((sink) => {
+        sink.setAttribute('data-bs-theme', colourMode);
+    });
+};
+
+/**
+ * Watch the page colour mode and keep every open editor in step with it.
+ *
+ * The colour mode is read from the data-bs-theme attribute on the root element, which is the Bootstrap
+ * attribute that any theme supporting colour modes sets. Observing the attribute rather than listening for a
+ * theme-specific event keeps the editor decoupled from the theme and catches the mode changing for any reason
+ * (the navbar colour mode menu, or the device switching an "auto" preference).
+ */
+let currentColourMode = getColourMode();
+const colourModeObserver = new MutationObserver(() => {
+    const newColourMode = getColourMode();
+    if (newColourMode === currentColourMode) {
+        return;
+    }
+    currentColourMode = newColourMode;
+    applyColourModeToOpenEditors(currentColourMode);
+});
+colourModeObserver.observe(document.documentElement, {attributes: true, attributeFilter: ['data-bs-theme']});
+
+/**
  * Require the modules for the named set of TinyMCE plugins.
  *
  * @param {string[]} pluginList The list of plugins
@@ -326,8 +405,8 @@ const getStandardConfig = async(target, tinyMCE, options, plugins) => {
         ],
 
         // Skins. The dark skin is picked when the page is in a dark colour mode. TinyMCE cannot swap a skin on a
-        // live instance, so an editor which is already open keeps the skin it started with until the page is
-        // loaded again.
+        // live instance, so an editor which is open when the page switches mode is re-skinned by swapping the
+        // skin stylesheets directly (see applyColourModeToOpenEditors), rather than reloading the page.
         skin: colourMode === 'dark' ? 'oxide-dark' : 'oxide',
 
         // Do not show the help link in the status bar.
@@ -404,10 +483,10 @@ const getStandardConfig = async(target, tinyMCE, options, plugins) => {
                 adjustEditorSize(editor, target);
 
                 // The mode this editor was built for, recorded on the editor itself. Styles which describe the
-                // toolbar have to key off this rather than off the page: the skin cannot be swapped on a live
-                // instance, so an editor which is open when the page switches mode keeps the skin it started with,
-                // and a style following the page would then describe a skin which is not loaded. The sink is where
-                // TinyMCE renders menus, and is appended to the body rather than to the editor.
+                // toolbar have to key off this rather than off the page: the skin cannot be swapped by TinyMCE on
+                // a live instance, so these attributes (and the skin stylesheets) are instead kept in step with
+                // the page by applyColourModeToOpenEditors when the mode changes. The sink is where TinyMCE
+                // renders menus, and is appended to the body rather than to the editor.
                 const container = editor.getContainer();
                 if (container) {
                     container.setAttribute('data-bs-theme', colourMode);
