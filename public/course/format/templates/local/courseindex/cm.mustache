@@ -32,6 +32,8 @@
         "indent": 1,
         "iconurl": "../../../pix/help.svg",
         "iconclass": "",
+        "purpose": "collaboration",
+        "branded": 0,
         "iconprops": "{\"icon\":\"announcement\",\"alt\":\"\",\"container\":\"none\",\"size\":\"sm\"}"
     }
 }}
@@ -61,7 +63,7 @@
             design system icon (iconprops) replaces once the React component is mounted.
         }}
         {{#iconurl}}
-            <span class="courseindex-icon"
+            <span class="courseindex-icon {{purpose}}{{#branded}} isbranded{{/branded}}"
                 data-for="cm_icon"
                 {{#iconprops}}
                 data-react-component="@moodle/lms/core_course/ActivityIcon"
