@@ -228,6 +228,32 @@ $courseindex-completion-glyph-xmark: url("data:image/svg+xml,<svg xmlns='http://
                 inline-size: 100%;
                 block-size: 100%;
             }
+
+            // The legacy icon image, and the design system icon asset that replaces it, are monochrome and
+            // painted black, so they are invisible on a dark page. Recolour them with the activity's purpose
+            // colour, matching the activity icons in the course content. Branded icons carry their own colours
+            // (isbranded / nofilter) and are left untouched; an icon with no known purpose colour is simply
+            // inverted so it stays visible in dark mode.
+            > img:not(.nofilter),
+            .mds-activity-icon__asset {
+                @include dark-mode {
+                    filter: invert(1);
+                }
+            }
+
+            @each $type, $value in $activity-icon-colors {
+                &.#{$type}:not(.isbranded) {
+                    > img:not(.nofilter),
+                    .mds-activity-icon__asset {
+                        @include recolor-icon($value, 1);
+
+                        // The hue has to be lightened against a dark page, as in the course content.
+                        @include dark-mode {
+                            @include recolor-icon(tint-color($value, 30%), 1);
+                        }
+                    }
+                }
+            }
         }
 
         // Completion: a 12px circle per state. The icon inside carries the accessible name.

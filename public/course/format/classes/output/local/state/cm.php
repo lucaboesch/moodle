@@ -114,6 +114,10 @@ class cm implements renderable {
             $data->iconname = cmicon::get_design_system_icon_name($cm, $iconurl);
             $data->iconurl = $iconurl->out(false);
             $data->iconclass = $iconurl->get_param('filtericon') ? '' : 'nofilter';
+            // The activity purpose colours the monochrome icon, matching the activity icons in the course content.
+            // Branded icons carry their own colours and must not be recoloured.
+            $data->purpose = plugin_supports('mod', $cm->modname, FEATURE_MOD_PURPOSE, MOD_PURPOSE_OTHER);
+            $data->branded = component_callback('mod_' . $cm->modname, 'is_branded', [], false);
         }
 
         if ($this->exportcontent) {
