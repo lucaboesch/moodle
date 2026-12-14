@@ -26,7 +26,7 @@ Feature: Allow to mark course as completed without cron for activity completion 
       | blockname        | contextlevel | reference | pagetypepattern | defaultregion |
       | completionstatus | Course       | CC1       | course-view-*   | side-pre      |
     And I am on the "Test assignment name" "assign activity editing" page logged in as admin
-    And I click on "Expand all" "link" in the "region-main" "region"
+    And I click on "Expand all" "button" in the "region-main" "region"
     And I set the field "Add requirements" to "1"
     And I set the field "completionusegrade" to "1"
     And I press "Save and return to course"
@@ -38,7 +38,7 @@ Feature: Allow to mark course as completed without cron for activity completion 
   @javascript
   Scenario: Update course completion when student marks activity as complete
     Given I am on the "Test assignment name" "assign activity editing" page logged in as teacher1
-    And I click on "Expand all" "link" in the "region-main" "region"
+    And I click on "Expand all" "button" in the "region-main" "region"
     And I set the field "Students must manually mark the activity as done" to "1"
     And I press "Save and return to course"
     When I am on the "Completion course" course page logged in as student1
@@ -67,7 +67,7 @@ Feature: Allow to mark course as completed without cron for activity completion 
       | name                                | Test assignment name2       |
       | idnumber                            | assign2                     |
     And I am on the "Test assignment name2" "assign activity editing" page logged in as admin
-    And I click on "Expand all" "link" in the "region-main" "region"
+    And I click on "Expand all" "button" in the "region-main" "region"
     And I set the field "Add requirements" to "1"
     And I set the field "completionusegrade" to "1"
     And I press "Save and return to course"

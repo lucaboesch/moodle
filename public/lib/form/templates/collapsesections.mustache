@@ -24,11 +24,21 @@
     }
 }}
 <div class="collapsible-actions">
-    <a id="collapsesections{{uniqid}}" href="#" aria-expanded="false" class="btn btn-link p-1 collapseexpand collapsemenu collapsed"{{!
-            }} role="button">
-        <span class="collapseall">{{#str}}collapseall{{/str}}</span>
-        <span class="expandall">{{#str}}expandall{{/str}}</span>
-    </a>
+    <button
+        type="button"
+        id="collapsesections{{uniqid}}"
+        class="collapseexpand collapsemenu collapsed aabtn"
+        aria-expanded="false"
+    >
+        <span class="collapseall text-nowrap">
+            {{#pix}} t/collapseall, core {{/pix}}
+            <span class="collapsemenu-text">{{#str}}collapseall{{/str}}</span>
+        </span>
+        <span class="expandall text-nowrap">
+            {{#pix}} t/expandall, core {{/pix}}
+            <span class="collapsemenu-text">{{#str}}expandall{{/str}}</span>
+        </span>
+    </button>
 </div>
 {{#js}}
 require(['core_form/collapsesections'], function(Collapsesections) {

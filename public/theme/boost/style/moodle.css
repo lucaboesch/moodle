@@ -40869,6 +40869,13 @@ textarea[data-auto-rows] {
     padding-left: 2.5rem;
   }
 }
+.collapsemenu {
+  padding: 0.5rem 0.75rem;
+  color: var(--bs-gray-600);
+  line-height: 1;
+  background: none;
+  border: 0;
+}
 .collapsemenu .collapseall {
   display: block;
 }
@@ -40880,6 +40887,9 @@ textarea[data-auto-rows] {
 }
 .collapsemenu.collapsed .expandall {
   display: block;
+}
+.collapsemenu:hover .collapsemenu-text {
+  text-decoration: underline;
 }
 
 .input-group.form-inset .form-inset-item {

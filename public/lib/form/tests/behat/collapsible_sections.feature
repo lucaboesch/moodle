@@ -10,7 +10,7 @@ Feature: Collapsible form sections
       | fullname | shortname | format |
       | Course 1 | C1        | topics |
     And I am on the "C1" "course editing" page logged in as "admin"
-    When I click on "Expand all" "link" in the "region-main" "region"
+    When I click on "Expand all" "button" in the "region-main" "region"
     And I wait until "//*[@id='id_completionhdrcontainer'][contains(concat(' ', @class, ' '), ' show ')]" "xpath_element" exists
     Then the "aria-expanded" attribute of "Completion tracking" "button" should contain "true"
     And I press "Completion tracking"
