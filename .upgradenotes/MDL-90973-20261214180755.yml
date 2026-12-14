@@ -1,0 +1,11 @@
+issueNumber: MDL-90973
+notes:
+  core_form:
+    - message: >-
+        The `core_form/collapsesections` template (the form "Expand all" /
+        "Collapse all" toggle) now renders a `<button>` element with the
+        `t/collapseall` and `t/expandall` icons, instead of an `<a>` link, so
+        it matches the collapse/expand all control used elsewhere in Moodle.
+        Code, themes or Behat tests that targeted this toggle as a link should
+        target it as a button instead.
+      type: changed

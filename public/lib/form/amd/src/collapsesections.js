@@ -50,13 +50,6 @@ export const init = collapsesections => {
     const formContainers = formParent.querySelectorAll(SELECTORS.FORMCONTAINER);
     [...formContainers].map(formContainer => new Collapse(formContainer, {toggle: false}));
 
-    collapsemenu.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            collapsemenu.click();
-        }
-    });
-
     // Override default collapse class if all visible containers are expanded on page load
     let formcontainercount = 0;
     let expandedcount = 0;

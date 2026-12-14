@@ -460,6 +460,14 @@ textarea[data-auto-rows] {
 }
 
 .collapsemenu {
+    padding: map-get($spacers, 2) .75rem;
+    // The custom property, not the SCSS variable: this toggle sits on the page rather than in a card, and gray 600
+    // only reaches 3.35:1 there once the page is dark. The light value is unchanged.
+    color: var(--#{$prefix}gray-600);
+    line-height: 1;
+    background: none;
+    border: 0;
+
     .collapseall {
         display: block;
     }
@@ -476,6 +484,10 @@ textarea[data-auto-rows] {
         .expandall {
             display: block;
         }
+    }
+
+    &:hover .collapsemenu-text {
+        text-decoration: underline;
     }
 }
 
