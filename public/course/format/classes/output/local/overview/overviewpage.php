@@ -76,6 +76,7 @@ class overviewpage implements renderable, named_templatable {
 
         return (object) [
             'elements' => $elements,
+            'hastoggler' => count($elements) > 0,
             'courseid' => $this->course->id,
             'contextid' => $this->context->id,
         ];

@@ -393,3 +393,52 @@ Feature: Users can access the course activities overview page
     And I should see "Due date" in the "assign_overview_collapsible" "region"
     And I should not see "Submission status" in the "assign_overview_collapsible" "region"
     And I should not see "Grade" in the "assign_overview_collapsible" "region"
+
+  Scenario: The expand all/collapse all toggler is shown with activities but hidden on an empty course
+    Given the following "courses" exist:
+      | fullname | shortname | format | numsections |
+      | Course 2 | C2        | topics | 2           |
+    And the following "course enrolments" exist:
+      | user     | course | role           |
+      | teacher1 | C2     | editingteacher |
+    # A single activity type is enough to show the toggler.
+    When I am on the "Course 1" "course > activities" page logged in as "teacher1"
+    Then "Expand all" "button" should exist in the "course-overview-page" "region"
+    # An empty course has no activities overview content, so no toggler.
+    When I am on the "Course 2" "course > activities" page
+    Then "Expand all" "button" should not exist in the "course-overview-page" "region"
+
+  @javascript
+  Scenario: The expand all/collapse all toggler expands and collapses every activity overview
+    Given the following "activities" exist:
+      | activity | course | section | name            |
+      | forum    | C1     | 1       | Test forum name |
+    And I am on the "Course 1" "course > activities" page logged in as "teacher1"
+    # On load every section is collapsed, so the toggler offers "Expand all" and no content is loaded.
+    Then I should see "Expand all" in the "course-overview-page" "region"
+    And I should not see "Collapse all" in the "course-overview-page" "region"
+    And I should not see "Test assignment name" in the "assign_overview_collapsible" "region"
+    And I should not see "Test forum name" in the "forum_overview_collapsible" "region"
+    # Expanding a single section manually flips the toggler to "Collapse all" so its label matches the action.
+    When I click on "Expand" "link" in the "assign_overview_collapsible" "region"
+    Then I should see "Collapse all" in the "course-overview-page" "region"
+    And I should not see "Expand all" in the "course-overview-page" "region"
+    And I should see "Test assignment name" in the "assign_overview_collapsible" "region"
+    And I should not see "Test forum name" in the "forum_overview_collapsible" "region"
+    # Clicking "Collapse all" from the mixed state collapses everything.
+    When I click on "Collapse all" "button" in the "course-overview-page" "region"
+    Then I should see "Expand all" in the "course-overview-page" "region"
+    And I should not see "Collapse all" in the "course-overview-page" "region"
+    And I should not see "Test assignment name" in the "assign_overview_collapsible" "region"
+    # Expanding all loads every activity overview and the toggler flips to "Collapse all".
+    When I click on "Expand all" "button" in the "course-overview-page" "region"
+    Then I should see "Collapse all" in the "course-overview-page" "region"
+    And I should not see "Expand all" in the "course-overview-page" "region"
+    And I should see "Test assignment name" in the "assign_overview_collapsible" "region"
+    And I should see "Test forum name" in the "forum_overview_collapsible" "region"
+    # Collapsing all hides every activity overview and the toggler flips back to "Expand all".
+    When I click on "Collapse all" "button" in the "course-overview-page" "region"
+    Then I should see "Expand all" in the "course-overview-page" "region"
+    And I should not see "Collapse all" in the "course-overview-page" "region"
+    And I should not see "Test assignment name" in the "assign_overview_collapsible" "region"
+    And I should not see "Test forum name" in the "forum_overview_collapsible" "region"

@@ -36,10 +36,30 @@
             }
         ],
         "contextid": 1,
-        "courseid": 1
+        "courseid": 1,
+        "hastoggler": true
     }
 }}
 <div id="course-overview-page">
+    {{#hastoggler}}
+    <div class="d-flex justify-content-end mb-1">
+        <button
+            type="button"
+            class="section-collapsemenu overview-collapsemenu aabtn collapsed"
+            aria-expanded="false"
+            data-action="toggle-all"
+        >
+            <span class="collapseall text-nowrap">
+                {{#pix}} t/collapseall, core {{/pix}}
+                <span class="collapsemenu-text">{{#str}}collapseall{{/str}}</span>
+            </span>
+            <span class="expandall text-nowrap">
+                {{#pix}} t/expandall, core {{/pix}}
+                <span class="collapsemenu-text">{{#str}}expandall{{/str}}</span>
+            </span>
+        </button>
+    </div>
+    {{/hastoggler}}
     {{#elements}}
     {{<core/local/collapsable_section}}
         {{$titlecontent}}{{{icon}}} {{name}}{{/titlecontent}}
