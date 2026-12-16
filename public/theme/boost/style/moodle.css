@@ -37007,6 +37007,11 @@ img.userpicture {
   justify-content: end;
   top: 65px;
   z-index: 1020;
+  pointer-events: none;
+}
+#quiz-timer-wrapper #quiz-timer,
+#quiz-timer-wrapper #toggle-timer {
+  pointer-events: auto;
 }
 #quiz-timer-wrapper #quiz-timer {
   border: 1px solid #ca3120;

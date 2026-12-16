@@ -1453,6 +1453,15 @@ img.userpicture {
     justify-content: end;
     top: $navbar-height + 5px;
     z-index: $zindex-sticky;
+    // The sticky wrapper spans the full width of its container, but only its
+    // right-aligned children are visible. Make the empty area transparent to
+    // clicks so it cannot cover (and swallow clicks on) question options such
+    // as multichoice radios and checkboxes.
+    pointer-events: none;
+    #quiz-timer,
+    #toggle-timer {
+        pointer-events: auto;
+    }
     #quiz-timer {
         border: $border-width solid $red;
         background-color: $white;
